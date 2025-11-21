@@ -3,6 +3,7 @@
 namespace Gstt\Achievements\Model;
 
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Concerns\HasVersion4Uuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Config;
 use Ramsey\Uuid\Uuid;
@@ -18,8 +19,7 @@ use Ramsey\Uuid\Uuid;
  */
 class AchievementDetails extends Model
 {
-    protected $primaryKey = 'id';
-    public $incrementing = false;
+    use HasVersion4Uuids;
 
     protected $casts = [
         'id' => 'string',

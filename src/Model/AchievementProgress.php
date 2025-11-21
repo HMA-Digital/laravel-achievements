@@ -3,6 +3,7 @@
 namespace Gstt\Achievements\Model;
 
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Concerns\HasVersion4Uuids;
 use Illuminate\Database\Eloquent\Model;
 use Ramsey\Uuid\Uuid;
 use Illuminate\Support\Facades\Config;
@@ -18,12 +19,7 @@ use Illuminate\Support\Facades\Config;
  */
 class AchievementProgress extends Model
 {
-    /**
-     * Indicates if the IDs are auto-incrementing.
-     *
-     * @var bool
-     */
-    public $incrementing = false;
+    use HasVersion4Uuids;
 
     /**
      * The table associated with the model.
